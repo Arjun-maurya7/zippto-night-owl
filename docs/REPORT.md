@@ -22,7 +22,7 @@ This report delivers a fully reconciled, audited analysis across all mandatory r
 
 ## 2. Data Quality & Pipeline Reconciliation (M1)
 
-Full audit details: [DATA_AUDIT.md](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/docs/DATA_AUDIT.md) and [DATA_QUALITY_REPORT.md](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/docs/DATA_QUALITY_REPORT.md).
+Full audit details: [DATA_AUDIT.md](./DATA_AUDIT.md) and [DATA_QUALITY_REPORT.md](./DATA_QUALITY_REPORT.md).
 
 All raw files in `data/raw/` remain byte-for-byte unchanged (verified via SHA-256 checksums in `tests/test_clean.py`). Cleaning was executed via `src/clean.py` into DuckDB (`data/processed/zippto_night_owl.duckdb`).
 
@@ -50,7 +50,7 @@ Exact equation: `316,981 + 10,005 + 8,661 + 900 = 336,547 = 340,249 - 3,702`.
 
 ## 3. Unit Economics (M2)
 
-Full tables & 24-hour breakdown: [UNIT_ECONOMICS.md](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/docs/UNIT_ECONOMICS.md) (`sql/03_unit_economics.sql`, `src/economics.py`).
+Full tables & 24-hour breakdown: [UNIT_ECONOMICS.md](./UNIT_ECONOMICS.md) (`sql/03_unit_economics.sql`, `src/economics.py`).
 
 **Margin Formula (Primary — Refund-Adjusted):**
 `Net Revenue = 0.22 × (GMV + refund_gmv − discount) + delivery_fee`  
@@ -88,7 +88,7 @@ Full tables & 24-hour breakdown: [UNIT_ECONOMICS.md](file:///c:/Users/arjun/OneD
 
 ## 4. The 12 Business Questions (M3)
 
-Verbatim SQL source: [02_business_questions.sql](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/sql/02_business_questions.sql) | Export: [business_answers.csv](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/reports/business_answers.csv) | Full table: [BUSINESS_ANSWERS.md](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/docs/BUSINESS_ANSWERS.md).
+Verbatim SQL source: [02_business_questions.sql](../sql/02_business_questions.sql) | Export: [business_answers.csv](../reports/business_answers.csv) | Full table: [BUSINESS_ANSWERS.md](./BUSINESS_ANSWERS.md).
 
 | Q | Business Question | Validated Answer | SQL Reference |
 |---|---|---|---|
@@ -109,7 +109,7 @@ Verbatim SQL source: [02_business_questions.sql](file:///c:/Users/arjun/OneDrive
 
 ## 5. Experiment Analysis (M4)
 
-Full analysis: [EXPERIMENT_ANALYSIS.md](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/docs/EXPERIMENT_ANALYSIS.md) | Exports: [experiment_summary.csv](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/reports/experiment_summary.csv), [experiment_weekly.csv](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/reports/experiment_weekly.csv).
+Full analysis: [EXPERIMENT_ANALYSIS.md](./EXPERIMENT_ANALYSIS.md) | Exports: [experiment_summary.csv](../reports/experiment_summary.csv), [experiment_weekly.csv](../reports/experiment_weekly.csv).
 
 - **Randomization & SRM:** `free_delivery = 21,098` (`50.23%`), `control = 20,902` (`49.77%`), `0` missing/duplicate assignments. **SRM `χ² = 0.9147`, `p = 0.3389` (PASS)**. City balance `p = 0.4925`. All pre-launch SMDs `≤ 0.031`. Treatment compliance: `100%`.
 - **Statistically significant outcomes:**
@@ -128,19 +128,19 @@ Full analysis: [EXPERIMENT_ANALYSIS.md](file:///c:/Users/arjun/OneDrive/Desktop/
 
 ## 6. Interactive Dashboard (M5) & Bonus Analyses
 
-- **Dashboard:** `app/dashboard.py` (launch: `streamlit run app/dashboard.py`; guide: [DASHBOARD_GUIDE.md](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/docs/DASHBOARD_GUIDE.md)).
+- **Dashboard:** `app/dashboard.py` (launch: `streamlit run app/dashboard.py`; guide: [DASHBOARD_GUIDE.md](./DASHBOARD_GUIDE.md)).
 - **Features:** 10 KPI cards, 5 global sidebar filters (City, Hour band, Week range, Night/Day, Experiment group), 7 core tabs + 2 bonus tabs, aggregated PII-free drill-downs, and live verification confirming **0 errors/tracebacks**.
 - **Bonus — Observational Daytime Halo:** Night customers (`3.4391` day orders) vs. non-night customers (`3.4373`, `p = 0.960`) show no difference (`halo_analysis.csv`).
-- **Bonus — 4-Week Night Demand Forecast (W17–W20):** 3-Week Moving Average achieved the best holdout WAPE (`0.73%`, MAE `25.83`) vs. Naive (`2.38%`, MAE `84.50`) and OLS Trend (`3.58%`, MAE `127.31`). Full report: [FORECAST_ANALYSIS.md](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/docs/FORECAST_ANALYSIS.md).
+- **Bonus — 4-Week Night Demand Forecast (W17–W20):** 3-Week Moving Average achieved the best holdout WAPE (`0.73%`, MAE `25.83`) vs. Naive (`2.38%`, MAE `84.50`) and OLS Trend (`3.58%`, MAE `127.31`). Full report: [FORECAST_ANALYSIS.md](./FORECAST_ANALYSIS.md).
 - **Bonus — Ask the Data:** Deterministic, safe, read-only SQL interface with 6-table whitelist, write/DDL blocking, and PII guards.
 
-*(Note: Dashboard is verified locally at `http://localhost:8501`; public deployment to Streamlit Community Cloud is a separate submission step.)*
+**Live Dashboard:** https://zippto-night-owl-fgjhfgeufhu9uikqectxtv.streamlit.app/ *(deployed on Streamlit Community Cloud using a strictly aggregated, zero-PII `data/dashboard/` snapshot).*
 
 ---
 
 ## 7. CFO Recommendation (M6)
 
-See the standalone 1-page executive memo: [CFO_MEMO.md](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/docs/CFO_MEMO.md).
+See the standalone 1-page executive memo: [CFO_MEMO.md](./CFO_MEMO.md).
 
 ---
 

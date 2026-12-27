@@ -1,8 +1,8 @@
 # Zippto Night Owl — Randomized Experiment Analysis (M4)
 
 > Generated directly from `python -m src.experiment` against `data/processed/zippto_night_owl.duckdb`.
-> Exported tables: [experiment_summary.csv](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/reports/experiment_summary.csv), [experiment_weekly.csv](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/reports/experiment_weekly.csv).
-> Visual charts: [experiment_ci_comparison.html](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/reports/experiment_ci_comparison.html), [experiment_weekly_lift.html](file:///c:/Users/arjun/OneDrive/Desktop/AccioJob/reports/experiment_weekly_lift.html).
+> Exported tables: [experiment_summary.csv](../reports/experiment_summary.csv), [experiment_weekly.csv](../reports/experiment_weekly.csv).
+> Visual charts: [experiment_ci_comparison.html](../reports/experiment_ci_comparison.html), [experiment_weekly_lift.html](../reports/experiment_weekly_lift.html).
 
 ---
 

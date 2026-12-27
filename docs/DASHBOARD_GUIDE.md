@@ -1,12 +1,16 @@
 # Zippto Night Owl — Streamlit Dashboard Guide (M5)
 
-## Launch Command
+## Live Deployment & Local Launch
+
+- **Live Public Dashboard:** https://zippto-night-owl-fgjhfgeufhu9uikqectxtv.streamlit.app/
+
+Run locally:
 
 ```bash
 streamlit run app/dashboard.py
 ```
 
-By default, Streamlit opens at `http://localhost:8501`.
+By default, local Streamlit runs at `http://localhost:8501`.
 
 ## Architecture
 
