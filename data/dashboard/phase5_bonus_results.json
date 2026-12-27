@@ -1,0 +1,164 @@
+{
+  "halo_observational": {
+    "summary": [
+      {
+        "customer_segment": "Night Customer",
+        "customers": 8968,
+        "avg_day_orders": 3.4391,
+        "median_day_orders": 3.0,
+        "avg_day_gmv_inr": 1976.54,
+        "avg_day_cm_inr": 325.8,
+        "pct_with_day_order": 86.31
+      },
+      {
+        "customer_segment": "Non-Night Customer",
+        "customers": 33032,
+        "avg_day_orders": 3.4373,
+        "median_day_orders": 3.0,
+        "avg_day_gmv_inr": 1978.02,
+        "avg_day_cm_inr": 326.28,
+        "pct_with_day_order": 86.62
+      }
+    ],
+    "tests": {
+      "day_orders_diff": 0.0018,
+      "day_orders_p_value": 0.9602110190431955,
+      "day_gmv_diff_inr": -1.48,
+      "day_gmv_p_value": 0.9458347472318718,
+      "day_cm_diff_inr": -0.48,
+      "day_cm_p_value": 0.8967825140932166
+    },
+    "caveat": "Observational comparison only: night customers self-select as heavier platform users. Do not interpret this gap as causal evidence that night delivery drives daytime orders. Phase 4's randomized experiment found no statistically significant causal daytime halo (p=0.275)."
+  },
+  "forecast": {
+    "actuals": [
+      {
+        "week_num": 9,
+        "night_orders": 3946,
+        "gross_gmv": 1850449.86
+      },
+      {
+        "week_num": 10,
+        "night_orders": 3766,
+        "gross_gmv": 1810532.71
+      },
+      {
+        "week_num": 11,
+        "night_orders": 3791,
+        "gross_gmv": 1796406.79
+      },
+      {
+        "week_num": 12,
+        "night_orders": 3560,
+        "gross_gmv": 1686686.26
+      },
+      {
+        "week_num": 13,
+        "night_orders": 3538,
+        "gross_gmv": 1682837.46
+      },
+      {
+        "week_num": 14,
+        "night_orders": 3637,
+        "gross_gmv": 1737779.54
+      },
+      {
+        "week_num": 15,
+        "night_orders": 3567,
+        "gross_gmv": 1686725.7
+      },
+      {
+        "week_num": 16,
+        "night_orders": 3538,
+        "gross_gmv": 1688735.94
+      }
+    ],
+    "model_evaluation": [
+      {
+        "model": "Naive Last Value (baseline)",
+        "train_weeks": "9-14",
+        "test_weeks": "15-16",
+        "mae_orders": 84.5,
+        "wape_pct": 2.38,
+        "test_preds": [
+          3637.0,
+          3637.0
+        ]
+      },
+      {
+        "model": "3-Week Moving Average",
+        "train_weeks": "9-14",
+        "test_weeks": "15-16",
+        "mae_orders": 25.83,
+        "wape_pct": 0.73,
+        "test_preds": [
+          3578.3,
+          3578.3
+        ]
+      },
+      {
+        "model": "Linear Trend (OLS)",
+        "train_weeks": "9-14",
+        "test_weeks": "15-16",
+        "mae_orders": 127.31,
+        "wape_pct": 3.58,
+        "test_preds": [
+          3460.3,
+          3390.0
+        ]
+      }
+    ],
+    "best_model_on_holdout": "3-Week Moving Average",
+    "ols_slope_per_week": -51.61,
+    "ols_intercept": 3848.5,
+    "residual_std_error": 88.3,
+    "forecast_weeks_17_20": [
+      {
+        "week_num": 17,
+        "ols_forecast": 3435.6,
+        "ols_ci80_low": 3274.5,
+        "ols_ci80_high": 3596.8,
+        "ols_ci95_low": 3161.7,
+        "ols_ci95_high": 3709.6,
+        "ma3_forecast": 3580.7,
+        "naive_forecast": 3538.0
+      },
+      {
+        "week_num": 18,
+        "ols_forecast": 3384.0,
+        "ols_ci80_low": 3211.3,
+        "ols_ci80_high": 3556.7,
+        "ols_ci95_low": 3090.5,
+        "ols_ci95_high": 3677.5,
+        "ma3_forecast": 3580.7,
+        "naive_forecast": 3538.0
+      },
+      {
+        "week_num": 19,
+        "ols_forecast": 3332.4,
+        "ols_ci80_low": 3146.8,
+        "ols_ci80_high": 3518.0,
+        "ols_ci95_low": 3017.0,
+        "ols_ci95_high": 3647.8,
+        "ma3_forecast": 3580.7,
+        "naive_forecast": 3538.0
+      },
+      {
+        "week_num": 20,
+        "ols_forecast": 3280.8,
+        "ols_ci80_low": 3081.2,
+        "ols_ci80_high": 3480.4,
+        "ols_ci95_low": 2941.6,
+        "ols_ci95_high": 3620.0,
+        "ma3_forecast": 3580.7,
+        "naive_forecast": 3538.0
+      }
+    ],
+    "limitations": [
+      "Only 8 post-launch weeks (6 train, 2 holdout test) are available.",
+      "Cannot model monthly/annual seasonality or holiday spikes.",
+      "Free-delivery novelty effect in Weeks 9-10 pulls the OLS trend downward.",
+      "If the free-delivery subsidy is stopped, paid demand could step down below naive/MA3 forecasts."
+    ]
+  }
+}

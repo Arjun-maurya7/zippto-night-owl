@@ -1,0 +1,15 @@
+segment,metric,treatment,control,diff,rel_lift_pct,ci_low,ci_high,p_value,test
+post_launch_night,conversion_rate,0.215281,0.21175,0.003531,1.6675,-0.004307,0.011369,0.3772794577213896,two-proportion z-test (unpooled Wald 95% CI)
+post_launch_night,orders_per_assigned_user,0.746706,0.650129,0.096577,14.855,0.066741,0.126235,1.6609750493178304e-10,"user-level bootstrap (5000 iters, seed=42); p-value from Welch t-test"
+post_launch_night,aov_conditional,475.535941,474.542722,0.993219,0.2093,-4.314186,6.113249,0.7097103712378621,"customer-clustered ratio bootstrap (5000 iters, seed=42)"
+post_launch_night,cm_variable_per_user,25.70806,38.442173,-12.734112,-33.1254,-14.380181,-11.11053,7.309177029119447e-54,"user-level bootstrap (5000 iters, seed=42); p-value from Welch t-test"
+post_launch_night,cm_loaded_per_user,-26.689822,-7.262041,-19.427781,267.5251,-20.826489,-18.078447,5.10152284204258e-166,"user-level bootstrap (5000 iters, seed=42); p-value from Welch t-test"
+post_launch_night,cm_variable_per_order,34.428631,59.130053,-24.701422,-41.7747,-25.875931,-23.552048,0.0,"customer-clustered ratio bootstrap (5000 iters, seed=42)"
+post_launch_night,cm_loaded_per_order,-35.743422,-11.170151,-24.573271,219.9905,-26.178818,-22.975355,0.0,"customer-clustered ratio bootstrap (5000 iters, seed=42)"
+post_launch_day_halo,conversion_rate,0.865722,0.865324,0.000398,0.046,-0.006128,0.006924,0.9048535812059202,two-proportion z-test (unpooled Wald 95% CI)
+post_launch_day_halo,orders_per_assigned_user,3.453929,3.421299,0.03263,0.9537,-0.024988,0.090258,0.27517003059027645,"user-level bootstrap (5000 iters, seed=42); p-value from Welch t-test"
+post_launch_day_halo,aov_conditional,576.543275,574.034655,2.50862,0.437,-0.363451,5.302479,0.081296348350826,"customer-clustered ratio bootstrap (5000 iters, seed=42)"
+post_launch_day_halo,cm_variable_per_user,328.657209,323.675809,4.9814,1.539,-0.918691,10.846846,0.10188611626487298,"user-level bootstrap (5000 iters, seed=42); p-value from Welch t-test"
+post_launch_day_halo,cm_loaded_per_user,328.657209,323.675809,4.9814,1.539,-0.918691,10.846846,0.10188611626487298,"user-level bootstrap (5000 iters, seed=42); p-value from Welch t-test"
+post_launch_day_halo,cm_variable_per_order,95.154585,94.606105,0.548481,0.5798,-0.087527,1.170448,0.08676040062711299,"customer-clustered ratio bootstrap (5000 iters, seed=42)"
+post_launch_day_halo,cm_loaded_per_order,95.154585,94.606105,0.548481,0.5798,-0.087527,1.170448,0.08676040062711299,"customer-clustered ratio bootstrap (5000 iters, seed=42)"
